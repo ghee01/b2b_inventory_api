@@ -16,7 +16,7 @@ from agent.graph import build_graph, message_text
 def make_llm():
     from langchain_google_genai import ChatGoogleGenerativeAI
 
-    return ChatGoogleGenerativeAI(model=config.GEMINI_MODEL, temperature=0, max_retries=3)
+    return ChatGoogleGenerativeAI(model=config.GEMINI_MODEL, temperature=0, max_retries=0, timeout=60)
 
 def ask(graph, history: list, question: str, verbose: bool = False) -> list:
     """질문 하나를 처리하고 갱신된 대화 기록을 돌려준다."""

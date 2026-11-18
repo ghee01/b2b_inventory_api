@@ -103,6 +103,8 @@ def get_forecast(product_id: int, weeks: int = 4):
         {'week_start':p['week_start'], 'quantity':round(p['quantity'], 1)}
         for p in data['forecast']
     ]
+    recent = round(sum(history) / len(history), 1) if history else None
+    weekly_avg = round(sum(p['quantity'] for p in forecast) / len(forecast), 1) if forecast else None
     return {
         'product_id':data['product_id'],
         'sku':data['sku'],
@@ -111,6 +113,8 @@ def get_forecast(product_id: int, weeks: int = 4):
         'backtest_wape':data['backtest_wape'],
         'active_week_ratio':data['active_week_ratio'],
         'recent_4wk_avg':round(sum(history) / len(history), 1) if history else None,
+        'forecast_weekly_avg': weekly_avg,
+        'change_pct': round((weekly_avg / recent - 1) * 100, 1) if recent and weekly_avg is not None else None,
         'forecast':forecast,
         'forecast_total':round(sum(p['quantity'] for p in forecast), 1)
     }
